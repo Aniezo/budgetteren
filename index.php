@@ -44,7 +44,7 @@ function inloggen($pdo, $gebruikersnaam, $wachtwoord) {
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">x
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inloggen</title>
     <link rel="stylesheet" href="index.css">
 </head>
@@ -72,8 +72,9 @@ function inloggen($pdo, $gebruikersnaam, $wachtwoord) {
         <div class="inloggenknop">
             <button type="submit" name="inloggen">inloggen</button>
         </div>
+        <div class="geengebruikersnaam">
+        <a href="?pagina="geengebruiker>geen gebruiker</a>
     </div>
-
 </form>
 </body>
 </html>
