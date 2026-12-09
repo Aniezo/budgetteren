@@ -1,72 +1,89 @@
-
-/* Algemene pagina */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
     font-family: Arial, sans-serif;
     background: linear-gradient(135deg, #667eea, #764ba2);
     min-height: 100vh;
+    margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* Achtergrond van het inlogformulier */
+.navigatiebalk {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.navigatiebalk nav {
+    padding: 14px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.navigatiebalk nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
 .inloggentekstbackground {
     background-color: white;
     width: 420px;
+    max-width: 90vw;
     padding: 40px;
     border-radius: 20px;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
 }
 
-/* Titel */
 .inloggentekst {
     text-align: center;
     margin-bottom: 35px;
+    color: #333;
 }
 
 .inloggentekst h1 {
-    color: #333;
+    margin: 0;
     font-size: 32px;
 }
 
-/* Inlogvelden */
 .inlogbalk {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* Gebruikersnaam en wachtwoord */
-.e-mail h2,
-.wachtwoord h2 {
+.inloggentekstbackground h2 {
     font-size: 16px;
     color: #333;
-    margin-bottom: 10px;
+    margin: 0 0 10px;
     text-transform: capitalize;
 }
 
-/* Invoervelden */
-.e-mail input,
-.wachtwoord input {
+.inloggentekstbackground input {
     width: 100%;
+    box-sizing: border-box;
     padding: 13px;
     border: 1px solid #ccc;
     border-radius: 8px;
     font-size: 15px;
-    outline: none;
-    transition: 0.3s;
 }
 
-.e-mail input:focus,
-.wachtwoord input:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 5px rgba(102, 126, 234, 0.4);
+.voerhierjeinkomenenuitgavenin h1 {
+    color: white;
+    text-align: center;
+    margin: 0 0 20px;
 }
 
 .inloggenknop button {
@@ -79,41 +96,23 @@ body {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-.inloggenknop button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+.knopindieneninkomenuitgaven {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
 }
 
-/* Mobiele weergave */
-@media (max-width: 500px) {
-    .inloggentekstbackground {
-        width: 90%;
-        padding: 30px 20px;
-    }
-}
-
-
-.inlogpagina {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    gap: 20px;
-}
-
-.melding {
-    background-color: #ffe6e6;
-    color: #d93025;
-    border: 1px solid #ffb3b3;
+.knopindieneninkomenuitgaven a {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: white;
+    color: #333;
+    text-decoration: none;
     border-radius: 8px;
-    padding: 12px 20px;
-    width: 420px;
-    max-width: 90%;
-    text-align: center;
+    font-size: 16px;
     font-weight: bold;
-    box-sizing: border-box;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }

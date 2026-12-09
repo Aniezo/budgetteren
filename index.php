@@ -28,7 +28,7 @@ function inloggen($pdo, $gebruikersnaam, $wachtwoord) {
     $gebruiker = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($gebruiker && $wachtwoord  === $gebruiker["wachtwoord"]) {
-        $_SESSION['gebruiker_id'] = $gebruiker['id'];
+        $_SESSION['gebruiker_id'] = $gebruiker['ID'];
 
         header("Location: home.php");
         exit;
@@ -44,7 +44,7 @@ function inloggen($pdo, $gebruikersnaam, $wachtwoord) {
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">x
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inloggen</title>
     <link rel="stylesheet" href="index.css">
 </head>
@@ -61,7 +61,7 @@ function inloggen($pdo, $gebruikersnaam, $wachtwoord) {
 
         <div class="e-mail">
             <h2>gebruikersnaam</h2>
-        <input type="text" name="gebruikersnaam" id="gebruikersnaam" required>           
+        <input type="text" name="gebruikersnaam"  placeholder="gebruikersnaam"required>           
     </div>
 
         <div class="wachtwoord">
