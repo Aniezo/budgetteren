@@ -19,6 +19,11 @@ try {
     die("Database verbinding mislukt: " . $e->getMessage());
 }
 
+if (empty($_SESSION['gebruiker_id'])) {
+    header("Location: index.php");
+    exit;
+}
+
 $gebruiker_id = $_SESSION['gebruiker_id'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -50,7 +55,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-<nav
+<div class="navigatiebalk">
+    <nav>
+        <a href="index.php">Home</a>
+        <a href="index.py">Grafiek</a>
+    </nav>
+</div>
 <div class="voerhierjeinkomenenuitgavenin">
     <h1>Voer hier je maandbegroting in</h1>
     <?php if (!empty($melding)): ?>
@@ -80,16 +90,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="inloggenknop">
                 <button type="submit" name="opslaan">submit</button>
             </div>
-            <br><br>
-
-            <div class="knopindieneninkomenuitgaven">
-                <a href="index.php">uitloggen</a>
-            </div>
-            <div class="geengebruikersnaam">
-                <br><br>
-            </div>
         </div>
     </form>
+</div>
+<div class="knopindieneninkomenuitgaven">
+    <a href="index.php">uitloggen</a>
 </div>
 </body>
 </html>

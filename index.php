@@ -27,10 +27,13 @@ function inloggen($pdo, $gebruikersnaam, $wachtwoord) {
     $stmt->execute([$gebruikersnaam]);
     $gebruiker = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($gebruiker && (password_verify($wachtwoord, $gebruiker["wachtwoord"]) || $wachtwoord === $gebruiker["wachtwoord"])) {
+    if ($gebruiker && $wachtwoord  === $gebruiker["wachtwoord"]) {
+        $_SESSION['gebruiker_id'] = $gebruiker['ID'];
+
         header("Location: home.php");
         exit;
     } else {
+    
         echo "je wachtwoord of e-mail is verkeerd";
     }
 }
@@ -58,7 +61,7 @@ function inloggen($pdo, $gebruikersnaam, $wachtwoord) {
 
         <div class="e-mail">
             <h2>gebruikersnaam</h2>
-        <input type="text" name="gebruikersnaam" id="gebruikersnaam" required>           
+        <input type="text" name="gebruikersnaam"  placeholder="gebruikersnaam"required>           
     </div>
 
         <div class="wachtwoord">
@@ -66,12 +69,11 @@ function inloggen($pdo, $gebruikersnaam, $wachtwoord) {
             <input type="password" name="wachtwoord" placeholder="wachtwoord" required>
         </div>
 
-            <div class="inloggenknop">
-                <button type="submit" name="inloggen">inloggen</button>
-            </div>  
-        <div class="geengebruikersnaam">
-        <a href="registreren.php">geen gebruiker</a>
+        <div class="inloggenknop">
+            <button type="submit" name="inloggen">inloggen</button>
+        </div>
     </div>
+
 </form>
 </body>
 </html>
