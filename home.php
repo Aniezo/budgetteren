@@ -57,8 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 <div class="navigatiebalk">
     <nav>
-        <a href="index.php">Home</a>
-        <a href="index.py">Grafiek</a>
+        <a href="grafiek.php">Tabel</a>
     </nav>
 </div>
 <div class="voerhierjeinkomenenuitgavenin">
